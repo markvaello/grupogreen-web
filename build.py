@@ -9,7 +9,6 @@ from content import *
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
 BLOG = sorted(json.load(open(os.path.join(ROOT, 'blog.json'), encoding='utf-8'))['posts'], key=lambda p: p['date'], reverse=True)
-SVC = {s['id']: s for s in SERVICES}
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 def fecha(d):
     y, m, dd = d.split('-'); return f'{int(dd)} de {MESES[int(m)-1]} de {y}'
@@ -100,11 +99,10 @@ def header():
 </div>'''
 
 # ---------------------------------------------------------------- piezas
-def card(photo, title, text, href, more='Ver detalles', i=0, num=None, items=None):
-    lst = f'<ul class="fcard-list">{"".join(f"<li>{x}</li>" for x in items)}</ul>' if items else ''
-    return f'''<article class="fcard{' fcard-r' if i % 2 == 0 else ''}">
-<a class="fcard-img" href="{href}" tabindex="-1"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(photo, title, sizes=SZ_THIRD)}</a>
-{f'<span class="fcard-n">{num}</span>' if num else ''}<h3><a href="{href}">{title}</a></h3><p>{text}</p>{lst}<a class="more" href="{href}">{more} {ARROW}</a>
+def card(photo, title, text, href, more='Ver detalles'):
+    return f'''<article class="fcard">
+<a class="fcard-img" href="{href}" tabindex="-1">{img(photo, title, sizes=SZ_THIRD)}</a>
+<h3><a href="{href}">{title}</a></h3><p>{text}</p><a class="more" href="{href}">{more} {ARROW}</a>
 </article>'''
 
 def statement(t, sid=''):
@@ -202,7 +200,6 @@ SVC_CARDS = [
     ('Ingeniería y mantenimiento', 'Mantenimiento de instalaciones, climatización y personal de montaje.', 'mantenimiento', ('hero-14', 'center 30%')),
     ('Auxiliares de servicio', 'Control de accesos, información y apoyo en edificios, recintos y eventos.', 'auxiliares', ('gg-estadio', 'center 40%')),
 ]
-TICKER = [n for n, _, _ in SECTORS]
 
 def ticker():
     items = ''.join(f'<li><a href="#/{r}" data-route="{r}">{SHORT.get(r, n)}{ARROW}</a></li>' for n, _, r in SECTORS)
@@ -228,14 +225,8 @@ def home():
       ('circ-trego', 'Servicios integrales', 'para comunidades, empresas e instalaciones', ('hero-12', 'center 45%'), 'eventos'),
     ]
     bn = ''.join(f'''<a class="banner" href="#/{r}"><div class="banner-tx"><span class="banner-logo">{cname(dict(next(c for c in COMPANIES if c["circ"]==lg), **({'short': 'Servicios de seguridad'} if lg == 'circ-gs' else {})))}</span><h3>{t}</h3><p class="banner-sub">{''.join(f'<span><i class="bdot"></i>{x}</span>' for x in tags)}</p><span class="banner-more">Más información {ARROW}</span></div><div class="banner-img">{img(ph, t)}</div></a>''' for (lg, t, s, ph, r), tags in zip(banners, BANNER_TAGS))
-    svc_n = dict(NAV_SVC)
-    comp_svc = {'Green Group': ['auxiliares'], 'Green Seguridad': ['seguridad'], 'City Serveis': ['limpieza'], 'Trego Group': ['eventos', 'mantenimiento', 'jardineria']}
-    comp = ''.join(card(c['photo'], c['name'], c['text'], f'#/{c["link"]}', i=i, num=' · '.join(svc_n[k] for k in comp_svc.get(c['name'], [])).upper() or None) for i, c in enumerate(COMPANIES))
-    svc = ''.join(card(ph, t, tx, f'#/{r}', i=i) for i, (t, tx, r, ph) in enumerate(SVC_CARDS))
-    news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
-<div class="news-tx"><time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p><a class="btn-line" href="#/{p["id"]}">Ver detalles</a></div></div>''' for p in BLOG[:4])
+    svc = ''.join(card(ph, t, tx, f'#/{r}') for t, tx, r, ph in SVC_CARDS)
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n, sizes='(max-width:820px) 65vw, 22vw')}<span class="sector-sh"></span><b>{CARD_NAME.get(r, n)}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
-    logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, limpieza, servicios integrales y auxiliares en Cataluña">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{hero_imgs(True)}</div><div class="hero-veil"></div><div class="wrap hero-tx"><p class="hero-kicker">Grupo Green · Toda Cataluña</p><h1><span>Cuidamos</span><span>lo que importa</span></h1>
 <p class="hero-lede">Seguridad privada, limpieza, servicios integrales, servicios auxiliares, mantenimiento y jardinería para empresas e instituciones, con un único interlocutor.</p>
@@ -342,7 +333,6 @@ def grupo():
     # Página Nosotros: rediseñada desde la propia web (valores y formulario de empleo)
     return open(os.path.join(ROOT, 'view-grupo.html'), encoding='utf-8').read()
 
-MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 
 def blog_months():
     groups = {}
