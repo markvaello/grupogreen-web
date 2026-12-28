@@ -66,7 +66,7 @@ def header():
     msvc = '<li><a href="#/servicios">Todos los servicios</a></li>' + ''.join(f'<li><a href="#/{r}">{n}</a></li>' for r, n in NAV_SVC)
     return f'''<header class="site-header" id="top">
 <div class="hd-in">
-<a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/></a>
+<a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img class="logo-dk" src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/><img class="logo-lt" src="assets/logo-grupo-green-blanco.svg" alt="" width="165" height="50"/></a>
 <nav class="hd-nav" aria-label="Principal">
 <div class="dd"><a class="dd-btn" href="#/servicios" data-route="servicios">Servicios {CARET}</a><div class="dd-panel"><p class="dd-eyebrow">Nuestros servicios</p><ul class="dd-cols">{svc}</ul></div></div>
 <div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Sectores {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">Dónde prestamos nuestros servicios</p><ul class="dd-cols">{sec}</ul></div></div>
@@ -161,11 +161,13 @@ def hero_imgs(first_src=False):
         out += f'<img {attr}="assets/{n}.webp" alt="" decoding="async"{pos}/>'
     return out
 
-def page_head(title, lede, photo, crumbs, slides=False):
+PHEAD_CTA = f'<div class="phead-cta"><a class="btn btn-primary" href="#formulario">Solicite información {ARROW}</a><a class="btn btn-light" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE}</a></div>'
+
+def page_head(title, lede, photo, crumbs, slides=False, cta=False):
     cr = ' <span>›</span> '.join(f'<a href="{h}">{t}</a>' if h else f'<span>{t}</span>' for t, h in crumbs)
     bg = f'<div class="phead-slides" aria-hidden="true">{hero_imgs()}</div>' if slides else img(photo, title, 'phead-bg')
     return f'''<section class="phead{'' if photo or slides else ' phead-empty'}">{bg}<div class="phead-sh"></div>
-<div class="wrap phead-in"><p class="crumbs">{cr}</p><h1>{title}</h1><p class="phead-lede">{lede}</p></div></section>'''
+<div class="wrap phead-in"><p class="crumbs">{cr}</p><h1>{title}</h1><p class="phead-lede">{lede}</p>{PHEAD_CTA if cta else ''}</div></section>'''
 
 def other_services(cur):
     items = ''.join(f'<a href="#/{s["id"]}">{s["name"]}</a>' for s in SERVICES if s['id'] != cur)
@@ -222,10 +224,12 @@ def home():
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{CARD_NAME.get(r, n)}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, limpieza, servicios integrales y auxiliares en Cataluña">
-<section class="hero"><div class="hero-slides" aria-hidden="true">{hero_imgs(True)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
+<section class="hero"><div class="hero-slides" aria-hidden="true">{hero_imgs(True)}</div><div class="hero-veil"></div><div class="wrap hero-tx"><p class="hero-kicker">Grupo Green · Toda Cataluña</p><h1><span>Cuidamos</span><span>lo que importa</span></h1>
+<p class="hero-lede">Seguridad privada, limpieza, servicios integrales, servicios auxiliares, mantenimiento y jardinería para empresas e instituciones, con un único interlocutor.</p>
+<div class="hero-cta"><a class="btn btn-primary btn-lg" href="#/contacto">Solicite presupuesto {ARROW}</a><a class="btn btn-light btn-lg" href="#/servicios">Ver servicios</a></div></div></section>
 {ticker()}
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y su forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
-<section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><h2>Presentes en el sector de actividad de cada cliente</h2>
+<section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><p class="eyebrow">Sectores</p><h2>Presentes en el sector de actividad de cada cliente</h2>
 <p>En Grupo Green trabajamos con <b>comunidades, empresas, hoteles, recintos y organizadores de eventos</b>. Conocemos las necesidades de cada sector y adaptamos el servicio a cada uno.</p></div>
 <div class="car car-sectors" data-per="3"><div class="car-track">{sectors}</div>{car_nav()}</div></div></section>
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>
@@ -235,7 +239,7 @@ def home():
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="15">+15</p><p class="fig-u">años de experiencia</p><small>Estando siempre a su servicio</small></div>
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="200">+200</p><p class="fig-u">clientes</p><small>Que confían en nosotros cada día</small></div>
 </div></div></section>
-<section class="intro reveal"><div class="wrap"><h2 class="h-big">Servicios para <u>cada necesidad</u>.</h2>
+<section class="intro reveal"><div class="wrap"><p class="eyebrow">Servicios</p><h2 class="h-big">Servicios para <u>cada necesidad</u>.</h2>
 <div class="cols-txt"><p>Vivimos un momento en el que cada cliente necesita soluciones distintas. En <b>Grupo Green</b> combinamos servicios para que usted tenga <b>todo resuelto con una sola empresa</b>.</p>
 <p>Gracias a la experiencia de nuestros equipos y a nuestra forma de trabajar, cercana y seria, <b>crecemos con nuestros clientes</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{svc}</div>{car_nav(True)}</div></div></section>
@@ -244,11 +248,11 @@ def home():
 <ul class="zonas-list"><li class="hq"><b>Barcelona</b><span>Sede principal</span></li><li><b>Girona</b><span>Servicio en toda la provincia</span></li><li><b>Lleida</b><span>Servicio en toda la provincia</span></li><li><b>Tarragona</b><span>Servicio en toda la provincia</span></li></ul></div>
 <div class="zonas-map">{MAPA}</div></div>
 <div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></div></section>
-<section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg')}<div class="join-sh"></div><div class="wrap join-in"><h2>En constante búsqueda de talento</h2>
+<section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg')}<div class="join-sh"></div><div class="wrap join-in"><p class="eyebrow eyebrow-lt">Trabaje con nosotros</p><h2>En constante búsqueda de talento</h2>
 <p>Buscamos personas responsables, motivadas y con ganas de crecer. Si quiere formar parte de un equipo profesional y en crecimiento, este es su sitio.</p>
 <div class="join-row"><div>{ico('shirt')}<b>Ofertas activas</b><span>todo el año</span></div><div>{ico('id')}<b>Formación</b><span>continua</span></div><div>{ico('build')}<b>Servicios</b><span>en toda Cataluña</span></div><div>{ico('head')}<b>Un equipo</b><span>que le acompaña</span></div></div>
 <a class="btn btn-light" href="#/empleo">Acceda a su nueva oportunidad laboral {ARROW}</a></div></section>
-<section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias de Grupo <span class="tx-green">Green</span></h2><div class="press-row press-4">{''.join(news_card(p) for p in BLOG[:4])}</div></div></section>
+<section class="press reveal"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Blog</p><h2 class="h-big">Últimas noticias de Grupo <span class="tx-green">Green</span></h2></div><a class="btn btn-outline" href="#/actualidad">Ver todas las noticias</a></div><div class="press-row press-4">{''.join(news_card(p) for p in BLOG[:4])}</div></div></section>
 </main>'''
 
 # ---------------------------------------------------------------- páginas de servicio
@@ -260,7 +264,7 @@ def service(s):
     why = ''.join(f'''<details class="why-i"{' open' if i == 0 else ''}><summary><span>{t}</span><b>{i+1:02d}</b></summary><p>{d}</p></details>''' for i, (t, d) in enumerate(WHY))
     paras = ''.join(f'<p>{p}</p>' for p in s['paras'])
     return f'''<main class="view" id="view-{s["id"]}" data-title="{s["title"]} · Grupo Green" hidden>
-{page_head(s['title'], s['lede'], s['photo'], [('Inicio', '#/'), ('Servicios', None), (s['name'], None)])}
+{page_head(s['title'], s['lede'], s['photo'], [('Inicio', '#/'), ('Servicios', '#/servicios'), (s['name'], None)], cta=True)}
 {statement(f'En <b>Grupo Green</b> le ofrecemos {s["name"].lower()} <b>con personal propio, formado y cercano</b>, adaptado a lo que usted necesita.')}
 <section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{s['h2']}</h2>{paras}<a class="btn btn-primary" href="#formulario">Solicite información {ARROW}</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['title'])}</div></div></section>
@@ -284,7 +288,7 @@ def sector_page(s):
     paras = ''.join(f'<p>{p}</p>' for p in s['paras'])
     others = ''.join(f'<a href="#/{x["id"]}">{x["name"]}</a>' for x in SECTORS_FULL if x['id'] != s['id'])
     return f'''<main class="view" id="view-{s["id"]}" data-title="{s["name"]} · Grupo Green" hidden>
-{page_head(s['name'], s['lede'], s['photo'], [('Inicio', '#/'), ('Sectores', None), (s['name'], None)])}
+{page_head(s['name'], s['lede'], s['photo'], [('Inicio', '#/'), ('Sectores', None), (s['name'], None)], cta=True)}
 <section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{SPLIT_TITLE.get(s['id'], 'Servicios para ' + s['name'].lower())}</h2>{paras}<a class="btn btn-primary" href="#formulario">Solicite información {ARROW}</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['name'])}</div></div></section>
 <section class="sec-svcs reveal"><div class="wrap"><h2 class="h-mid">Soluciones integrales para {s['name'].lower()}</h2><div class="sec-svc-grid">{cards}</div></div></section>
