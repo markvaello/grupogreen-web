@@ -313,11 +313,11 @@ SVC_OVERVIEW = [
     ('mantenimiento', 'Ingeniería y mantenimiento', 'Mantenimiento preventivo y correctivo de edificios: electricidad, fontanería, pintura y reparaciones.', ('hero-08', 'center 45%')),
     ('jardineria', 'Jardinería', 'Mantenimiento de jardines y zonas verdes, poda, desbroce y sistemas de riego.', ('hero-03', 'center 45%')),
 ]
-CLIENT_SLOTS = 10
 
 def servicios():
     tiles = ''.join(f'''<a class="svx" href="#/{r}">{img(ph, n, sizes=SZ_THIRD)}<span class="svx-sh"></span><span class="svx-tx"><b>{n}</b><span class="svx-d">{d}</span><span class="svx-go">Ver servicio {ARROW}</span></span></a>''' for r, n, d, ph in SVC_OVERVIEW)
-    slot = ''.join('<li class="cl-slot"><span>Logo de cliente</span></li>' for _ in range(CLIENT_SLOTS))
+    one = ''.join(f'<li class="cl-slot"><img src="assets/clientes/{f}.webp" alt="{esc(n)}" loading="lazy" decoding="async"/></li>' for f, n in CLIENTS)
+    slot = one * 2   # dos vueltas por fila para que la cinta no deje huecos en pantallas anchas
     return f'''<main class="view" id="view-servicios" data-title="Servicios · Grupo Green" hidden>
 {page_head('Nuestros servicios', 'Seguridad, limpieza, servicios integrales, auxiliares, mantenimiento y jardinería, con un solo interlocutor.', None, [('Inicio', '#/'), ('Servicios', None)], slides=True)}
 <section class="svo-intro reveal"><div class="wrap svo-grid"><div class="svo-tx"><p class="eyebrow">Grupo Green</p><h2 class="h-big">Todo lo que su empresa necesita, <u>en un solo grupo</u></h2>
@@ -325,7 +325,7 @@ def servicios():
 <div class="svo-stats"><div><b data-count="6">+6</b><span>servicios especializados</span></div><div><b data-count="200">+200</b><span>clientes confían en nosotros</span></div><div><b data-count="150">+150</b><span>profesionales en plantilla</span></div><div><b class="svo-cat">4</b><span>provincias: toda Cataluña, y en expansión</span></div></div></div></section>
 <section class="svo-list reveal"><div class="wrap"><h2 class="h-big">Servicios que ofrecemos <u>a las empresas</u></h2><div class="svx-grid">{tiles}</div></div></section>
 <section class="svo-clients reveal"><div class="wrap"><h2 class="h-big">Más de <u>200 clientes</u> en toda Cataluña</h2><p class="svo-cl-sub">Empresas, hoteles, comunidades y administraciones que confían en Grupo Green.</p></div>
-<div class="cl-mq"><div class="cl-track"><ul class="cl-list">{slot}</ul><ul class="cl-list" aria-hidden="true">{slot}</ul></div></div></section>
+<div class="cl-mq"><div class="cl-track"><ul class="cl-list">{slot}</ul><ul class="cl-list" aria-hidden="true">{slot.replace(' alt="', ' alt="" data-n="')}</ul></div></div></section>
 </main>
 '''
 
@@ -364,12 +364,49 @@ def contacto():
 </main>'''
 
 def legal():
+    addr = ADDR.replace(' · ', ', ')
+    gs = 'Calle La Rasa, 11, Despacho 4, 08221 Terrassa (Barcelona)'
     return f'''<main class="view" id="view-aviso-legal" data-title="Aviso legal · Grupo Green" hidden>
-{page_head('Aviso legal y privacidad', 'Información legal de la web de Grupo Green.', None, [('Inicio', '#/'), ('Aviso legal', None)])}
-<article class="post wrap"><p><b>Titular:</b> Green Group Serveis Integrals S.L. · CIF B19393933 · {ADDR.replace(' · ', ', ')} · {EMAIL}</p>
-<p>Los servicios de seguridad privada los presta Green Seguridad y Vigilancia SL (CIF B44751030; nº de inscripción en el Registro Nacional de Seguridad Privada: RSP 2026/003), con domicilio en Calle La Rasa, 11, Despacho 4, 08221 Terrassa (Barcelona).</p>
-<p>Los datos que nos envíe a través de los formularios se usarán solo para responder a su consulta. Puede pedir el acceso, la rectificación o la supresión de sus datos escribiendo a {EMAIL}.</p>
-<p><i>Texto provisional: pendiente de revisar con la asesoría de la empresa.</i></p></article>
+{page_head('Aviso legal y privacidad', 'Información legal, protección de datos y uso de cookies de la web de Grupo Green.', None, [('Inicio', '#/'), ('Aviso legal', None)])}
+<article class="post legal wrap">
+<nav class="legal-nav" aria-label="Apartados"><a href="#aviso">1. Aviso legal</a><a href="#privacidad">2. Política de privacidad</a><a href="#cookies">3. Uso de cookies</a></nav>
+
+<h2 id="aviso">1. Aviso legal</h2>
+<p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), le informamos de los datos del titular de esta web:</p>
+<ul><li><b>Titular:</b> Green Group Serveis Integrals S.L.</li><li><b>CIF:</b> B19393933</li><li><b>Domicilio:</b> {addr}</li><li><b>Correo electrónico:</b> <a href="mailto:{EMAIL}">{EMAIL}</a></li><li><b>Teléfono:</b> <a href="tel:{PHONE_TEL}">{PHONE}</a></li></ul>
+<p>Grupo Green reúne cuatro empresas: Green Group (servicios auxiliares), Green Seguridad (seguridad privada), City Serveis (limpieza) y Trego Group (servicios integrales).</p>
+<p>Los servicios de seguridad privada los presta únicamente Green Seguridad y Vigilancia SL, CIF B44751030, empresa inscrita en el Registro Nacional de Seguridad Privada con el número RSP 2026/003 y con domicilio en {gs}. Los servicios auxiliares no son servicios de seguridad privada.</p>
+<h3>Condiciones de uso</h3>
+<p>El uso de esta web le atribuye la condición de usuario y supone la aceptación de este aviso legal. Usted se compromete a usar la web y sus contenidos de forma lícita y a no causar daños a la web ni a terceros.</p>
+<h3>Propiedad intelectual e industrial</h3>
+<p>Los textos, fotografías, diseño, logotipos y marcas de esta web pertenecen a las empresas de Grupo Green o se usan con autorización de sus titulares. No se permite su reproducción, distribución o modificación sin autorización previa por escrito. Los logotipos de clientes pertenecen a sus respectivos titulares.</p>
+<h3>Responsabilidad</h3>
+<p>Grupo Green procura que la información de esta web sea correcta y esté actualizada, pero no se hace responsable de los errores u omisiones que pudiera contener ni de los daños derivados de su uso. Los enlaces a webs de terceros se ofrecen solo a título informativo; Grupo Green no se responsabiliza de su contenido.</p>
+<h3>Legislación aplicable</h3>
+<p>Este aviso legal se rige por la legislación española.</p>
+
+<h2 id="privacidad">2. Política de privacidad</h2>
+<p>Esta política explica cómo tratamos los datos personales que nos facilita a través de esta web, de acuerdo con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 de protección de datos (LOPDGDD).</p>
+<h3>Responsable del tratamiento</h3>
+<p>Green Group Serveis Integrals S.L., CIF B19393933, {addr}. Correo electrónico: <a href="mailto:{EMAIL}">{EMAIL}</a>. Cuando su consulta se refiera a seguridad privada, será tratada también por Green Seguridad y Vigilancia SL, CIF B44751030, {gs}.</p>
+<h3>Qué datos tratamos y para qué</h3>
+<ul><li><b>Formulario de contacto:</b> nombre, datos de la empresa (si es el caso), correo electrónico, teléfono y el mensaje que nos escriba. Los usamos para responder a su consulta y, si lo pide, preparar un presupuesto.</li>
+<li><b>Formulario de empleo:</b> nombre, correo electrónico, teléfono, puesto de interés, currículum y lo que nos cuente de su experiencia. Los usamos para valorar su candidatura en nuestros procesos de selección.</li></ul>
+<p>Al enviar cualquiera de los formularios, se abre su programa de correo con los datos ya escritos y es usted quien nos envía el mensaje. La web no guarda los datos que escribe en los formularios.</p>
+<h3>Base legal</h3>
+<p>Tratamos sus datos con su consentimiento, que da al marcar la casilla del formulario, y para aplicar a petición suya medidas previas a un contrato, como un presupuesto. Puede retirar su consentimiento en cualquier momento.</p>
+<h3>Cuánto tiempo los guardamos</h3>
+<p>Guardamos sus datos el tiempo necesario para atender su consulta o el proceso de selección y, después, durante los plazos que exija la ley.</p>
+<h3>A quién se comunican</h3>
+<p>Sus datos solo se comparten dentro de Grupo Green, con la empresa del grupo que presta el servicio que nos pide, y no se ceden a terceros salvo obligación legal.</p>
+<h3>Sus derechos</h3>
+<p>Puede pedir el acceso, la rectificación, la supresión, la limitación del tratamiento, la portabilidad de sus datos u oponerse a su tratamiento escribiendo a <a href="mailto:{EMAIL}">{EMAIL}</a>. Si considera que no hemos tratado bien sus datos, puede presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+
+<h2 id="cookies">3. Uso de cookies</h2>
+<p>Esta web no usa cookies de análisis, de publicidad ni de terceros, y no recoge datos para seguir su navegación.</p>
+<p>Solo guarda en su navegador, mientras dura la visita, la página y el punto en el que estaba, para que al recargar vuelva al mismo sitio. Esta información no se envía a nadie y se borra al cerrar la pestaña.</p>
+<p class="legal-date">Última actualización: diciembre de 2026.</p>
+</article>
 </main>'''
 
 def footer():

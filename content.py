@@ -211,3 +211,14 @@ WHY = [
 
 # Fotos de la portada, en el orden en que salen (número K = archivo hero-K; no cambia nunca)
 HERO_ORDER = [9, 18, 20, 16, 6, 8, 12, 10, 5, 17, 2, 11, 13, 14, 15, 19, 7, 4]
+
+# logos de clientes (página de Servicios). Archivo en assets/clientes/ y nombre para lectores de pantalla.
+CLIENTS = [
+    ('terrassa', 'Ajuntament de Terrassa'),
+    ('igualada-hoquei-club', 'Igualada Hoquei Club'),
+    ('bossost', 'Bossòst, Val d\'Aran'),
+    ('cliente-escudo-1', 'Ayuntamiento cliente de Grupo Green'),
+    ('cliente-escudo-2', 'Ayuntamiento cliente de Grupo Green'),
+    ('piera', 'Ajuntament de Piera'),
+    ('finca-mas-solers', 'Finca Mas Solers, Grup Peralada'),
+]
