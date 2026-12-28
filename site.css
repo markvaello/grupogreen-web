@@ -105,7 +105,7 @@ body.m-lock{overflow:hidden}
 /* carrusel */
 .car{position:relative;overflow:hidden;padding:8px 8px 0;margin:-8px -8px 0}
 .car-track{display:flex;gap:var(--cgap);--per:1;--cgap:var(--gap);transition:transform .6s var(--ease);touch-action:pan-y}
-.car-track.drag{transition:none}
+.car-track.drag{transition:none;cursor:grabbing;user-select:none}
 .car-track > *{flex:0 0 calc((100% - (var(--per) - 1) * var(--cgap)) / var(--per));min-width:0}
 .car-nav{display:flex;align-items:center;gap:18px;justify-content:flex-start;margin-top:28px}
 .car-nav.center{justify-content:center}

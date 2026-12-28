@@ -18,11 +18,23 @@ def esc(t): return html.escape(t, quote=True)
 # fotos subidas para que se vea la cabeza entera de las personas
 HEAD_POS = {'gs-dos': 'center 0%', 'gg-limpieza': 'center 0%', 'hero-19': 'center 6%'}
 
-def img(photo, alt='', cls='', lazy=True):
+# versiones ligeras de las fotos (tools/fotos_ligeras.py); si no existen, se usa solo la foto grande
+try: SMALL = json.load(open(os.path.join(ROOT, 'assets', 'sm', 'medidas.json')))
+except (OSError, ValueError): SMALL = {}
+# ancho que ocupa cada foto en pantalla, para que el navegador elija la versión justa
+SZ_FULL = '100vw'; SZ_HALF = '(max-width:820px) 100vw, 50vw'; SZ_THIRD = '(max-width:820px) 90vw, 33vw'
+SZ_QUARTER = '(max-width:820px) 100vw, 25vw'; SZ_TILE = '(max-width:820px) 50vw, 33vw'
+
+def srcset(n, sizes):
+    if n not in SMALL: return ''
+    w, sw = SMALL[n]
+    return f' srcset="assets/sm/{n}.webp {sw}w, assets/{n}.webp {w}w" sizes="{sizes}"'
+
+def img(photo, alt='', cls='', lazy=True, sizes=SZ_HALF):
     if not photo: return f'<div class="ph-empty {cls}" aria-hidden="true"><span class="ph-wing"></span></div>'
     n, pos = photo
     pos = HEAD_POS.get(n, pos)
-    return f'<img class="{cls}" src="assets/{n}.webp" alt="{esc(alt)}" style="object-position:{pos}"{" loading=\"lazy\"" if lazy else ""} decoding="async"/>'
+    return f'<img class="{cls}" src="assets/{n}.webp"{srcset(n, sizes)} alt="{esc(alt)}" style="object-position:{pos}"{" loading=\"lazy\"" if lazy else ""} decoding="async"/>'
 
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CARET = '<svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 0h10L5 6z" fill="currentColor"/></svg>'
@@ -91,7 +103,7 @@ def header():
 def card(photo, title, text, href, more='Ver detalles', i=0, num=None, items=None):
     lst = f'<ul class="fcard-list">{"".join(f"<li>{x}</li>" for x in items)}</ul>' if items else ''
     return f'''<article class="fcard{' fcard-r' if i % 2 == 0 else ''}">
-<a class="fcard-img" href="{href}" tabindex="-1"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(photo, title)}</a>
+<a class="fcard-img" href="{href}" tabindex="-1"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(photo, title, sizes=SZ_THIRD)}</a>
 {f'<span class="fcard-n">{num}</span>' if num else ''}<h3><a href="{href}">{title}</a></h3><p>{text}</p>{lst}<a class="more" href="{href}">{more} {ARROW}</a>
 </article>'''
 
@@ -99,7 +111,7 @@ def statement(t, sid=''):
     return f'<section class="statement reveal"{f" id={chr(34)}{sid}{chr(34)}" if sid else ""}><div class="wrap"><p>{t}</p></div></section>'
 
 def news_card(p):
-    return f'''<article class="ncard"><a class="ncard-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
+    return f'''<article class="ncard"><a class="ncard-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"], sizes=SZ_QUARTER)}</a>
 <time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><a class="more" href="#/{p["id"]}">Leer artículo {ARROW}</a></article>'''
 
 FORM_SVC = [
@@ -156,16 +168,17 @@ def hero_imgs(first_src=False):
     out = ''
     for k, i in enumerate(HERO_ORDER):
         n = f'hero-{i:02d}'
-        attr = 'src' if (first_src and k == 0) else 'data-src'
+        pre = '' if (first_src and k == 0) else 'data-'
         pos = f' style="object-position:{HEAD_POS[n]}"' if n in HEAD_POS else ''
-        out += f'<img {attr}="assets/{n}.webp" alt="" decoding="async"{pos}/>'
+        ss = srcset(n, SZ_FULL).replace(' srcset=', f' {pre}srcset=')
+        out += f'<img {pre}src="assets/{n}.webp"{ss} alt="" decoding="async"{pos}' + (' fetchpriority="high"' if not pre else '') + '/>'
     return out
 
 PHEAD_CTA = f'<div class="phead-cta"><a class="btn btn-primary" href="#formulario">Solicite información {ARROW}</a><a class="btn btn-light" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE}</a></div>'
 
 def page_head(title, lede, photo, crumbs, slides=False, cta=False):
     cr = ' <span>›</span> '.join(f'<a href="{h}">{t}</a>' if h else f'<span>{t}</span>' for t, h in crumbs)
-    bg = f'<div class="phead-slides" aria-hidden="true">{hero_imgs()}</div>' if slides else img(photo, title, 'phead-bg')
+    bg = f'<div class="phead-slides" aria-hidden="true">{hero_imgs()}</div>' if slides else img(photo, title, 'phead-bg', sizes=SZ_FULL)
     return f'''<section class="phead{'' if photo or slides else ' phead-empty'}">{bg}<div class="phead-sh"></div>
 <div class="wrap phead-in"><p class="crumbs">{cr}</p><h1>{title}</h1><p class="phead-lede">{lede}</p>{PHEAD_CTA if cta else ''}</div></section>'''
 
@@ -221,7 +234,7 @@ def home():
     svc = ''.join(card(ph, t, tx, f'#/{r}', i=i) for i, (t, tx, r, ph) in enumerate(SVC_CARDS))
     news = ''.join(f'''<div class="news-slide"><a class="news-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
 <div class="news-tx"><time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p><a class="btn-line" href="#/{p["id"]}">Ver detalles</a></div></div>''' for p in BLOG[:4])
-    sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{CARD_NAME.get(r, n)}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
+    sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n, sizes='(max-width:820px) 65vw, 22vw')}<span class="sector-sh"></span><b>{CARD_NAME.get(r, n)}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, limpieza, servicios integrales y auxiliares en Cataluña">
 <section class="hero"><div class="hero-slides" aria-hidden="true">{hero_imgs(True)}</div><div class="hero-veil"></div><div class="wrap hero-tx"><p class="hero-kicker">Grupo Green · Toda Cataluña</p><h1><span>Cuidamos</span><span>lo que importa</span></h1>
@@ -248,7 +261,7 @@ def home():
 <ul class="zonas-list"><li class="hq"><b>Barcelona</b><span>Sede principal</span></li><li><b>Girona</b><span>Servicio en toda la provincia</span></li><li><b>Lleida</b><span>Servicio en toda la provincia</span></li><li><b>Tarragona</b><span>Servicio en toda la provincia</span></li></ul></div>
 <div class="zonas-map">{MAPA}</div></div>
 <div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></div></section>
-<section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg')}<div class="join-sh"></div><div class="wrap join-in"><p class="eyebrow eyebrow-lt">Trabaje con nosotros</p><h2>En constante búsqueda de talento</h2>
+<section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg', sizes=SZ_FULL)}<div class="join-sh"></div><div class="wrap join-in"><p class="eyebrow eyebrow-lt">Trabaje con nosotros</p><h2>En constante búsqueda de talento</h2>
 <p>Buscamos personas responsables, motivadas y con ganas de crecer. Si quiere formar parte de un equipo profesional y en crecimiento, este es su sitio.</p>
 <div class="join-row"><div>{ico('shirt')}<b>Ofertas activas</b><span>todo el año</span></div><div>{ico('id')}<b>Formación</b><span>continua</span></div><div>{ico('build')}<b>Servicios</b><span>en toda Cataluña</span></div><div>{ico('head')}<b>Un equipo</b><span>que le acompaña</span></div></div>
 <a class="btn btn-light" href="#/empleo">Acceda a su nueva oportunidad laboral {ARROW}</a></div></section>
@@ -257,7 +270,7 @@ def home():
 
 # ---------------------------------------------------------------- páginas de servicio
 def service(s):
-    tiles = ''.join(f'''<div class="tile{'' if ph else ' tile-empty'}">{img(ph, t)}<span class="tile-sh"></span><b>{t}</b></div>''' for t, ph in s['subs'])
+    tiles = ''.join(f'''<div class="tile{'' if ph else ' tile-empty'}">{img(ph, t, sizes=SZ_TILE)}<span class="tile-sh"></span><b>{t}</b></div>''' for t, ph in s['subs'])
     # why: foto del punto 01; why4: foto fija del punto 04
     w4 = s.get('why4')
     why4 = f' data-p4="assets/{w4[0]}.webp|{w4[1]}"' if w4 else ''
@@ -283,7 +296,7 @@ SPLIT_TITLE = {'sector-industria': 'Servicios industriales'}
 
 def sector_page(s):
     names = {x['id']: x['name'] for x in SERVICES}
-    cards = ''.join(f'''<a class="sec-svc" href="#/{v[0]}">{img(v[3] if len(v) > 3 else SVC_IMG[v[0]], '')}<span class="sec-svc-sh"></span><b>{SVC_NAME.get(v[0], v[1])}</b><span class="sec-svc-go">{ARROW}</span></a>''' for i, v in enumerate(s['svcs']))
+    cards = ''.join(f'''<a class="sec-svc" href="#/{v[0]}">{img(v[3] if len(v) > 3 else SVC_IMG[v[0]], '', sizes=SZ_QUARTER)}<span class="sec-svc-sh"></span><b>{SVC_NAME.get(v[0], v[1])}</b><span class="sec-svc-go">{ARROW}</span></a>''' for i, v in enumerate(s['svcs']))
     why = ''.join(f'''<details class="why-i"{' open' if i == 0 else ''}><summary><span>{t}</span><b>{i+1:02d}</b></summary><p>{d}</p></details>''' for i, (t, d) in enumerate(WHY))
     paras = ''.join(f'<p>{p}</p>' for p in s['paras'])
     others = ''.join(f'<a href="#/{x["id"]}">{x["name"]}</a>' for x in SECTORS_FULL if x['id'] != s['id'])
@@ -312,7 +325,7 @@ SVC_OVERVIEW = [
 CLIENT_SLOTS = 10
 
 def servicios():
-    tiles = ''.join(f'''<a class="svx" href="#/{r}">{img(ph, n)}<span class="svx-sh"></span><span class="svx-tx"><b>{n}</b><span class="svx-d">{d}</span><span class="svx-go">Ver servicio {ARROW}</span></span></a>''' for r, n, d, ph in SVC_OVERVIEW)
+    tiles = ''.join(f'''<a class="svx" href="#/{r}">{img(ph, n, sizes=SZ_THIRD)}<span class="svx-sh"></span><span class="svx-tx"><b>{n}</b><span class="svx-d">{d}</span><span class="svx-go">Ver servicio {ARROW}</span></span></a>''' for r, n, d, ph in SVC_OVERVIEW)
     slot = ''.join('<li class="cl-slot"><span>Logo de cliente</span></li>' for _ in range(CLIENT_SLOTS))
     return f'''<main class="view" id="view-servicios" data-title="Servicios · Grupo Green" hidden>
 {page_head('Nuestros servicios', 'Seguridad, limpieza, servicios integrales, auxiliares, mantenimiento y jardinería, con un solo interlocutor.', None, [('Inicio', '#/'), ('Servicios', None)], slides=True)}
