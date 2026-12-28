@@ -53,6 +53,13 @@ function srcOf(im){
     });
   });
   document.addEventListener('click', function(e){ if (!e.target.closest('.dd')) closeDd(); });
+  /* al elegir una opción, el desplegable se cierra aunque el ratón siga encima; vuelve a abrirse al salir y entrar */
+  document.querySelectorAll('.dd-panel a, a.dd-btn').forEach(function(l){
+    l.addEventListener('click', function(){
+      var d = l.closest('.dd'); closeDd(); d.classList.add('shut'); if (document.activeElement) document.activeElement.blur();
+      d.addEventListener('mouseleave', function(){ d.classList.remove('shut'); }, {once:true});
+    });
+  });
 
   var menu = document.querySelector('.m-menu'), burger = document.querySelector('.burger');
   function closeMenu(){ menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); burger.setAttribute('aria-expanded', 'false'); document.body.classList.remove('m-lock'); }

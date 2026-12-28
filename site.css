@@ -151,6 +151,8 @@ body.m-lock{overflow:hidden}
 .dd-panel{position:absolute;top:calc(100% - 8px);left:-28px;background:#fff;min-width:560px;padding:24px 28px 26px;border-radius:var(--r);box-shadow:var(--sh-lg);border:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s}
 .dd-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
 .dd:hover .dd-panel,.dd.open .dd-panel,.dd:focus-within .dd-panel{opacity:1;visibility:visible;transform:none}
+.dd.shut .dd-panel{opacity:0;visibility:hidden;transform:translateY(8px)}
+.dd.shut .dd-btn .caret{transform:none}
 .dd-eyebrow{font-size:12px;font-weight:700;color:var(--green-d);margin-bottom:12px}
 .dd-cols{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
 .dd-cols a{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0 -10px;border-radius:var(--r-sm);font-size:15px;font-weight:500;color:var(--ink);white-space:nowrap;transition:background .2s,color .2s}
