@@ -172,13 +172,11 @@ def hero_imgs(first_src=False):
         out += f'<img {pre}src="assets/{n}.webp"{ss} alt="" decoding="async"{pos}' + (' fetchpriority="high"' if not pre else '') + '/>'
     return out
 
-PHEAD_CTA = f'<div class="phead-cta"><a class="btn btn-primary" href="#formulario">Solicite información {ARROW}</a><a class="btn btn-light" href="tel:{PHONE_TEL}">{ico("phone")} {PHONE}</a></div>'
-
-def page_head(title, lede, photo, crumbs, slides=False, cta=False):
+def page_head(title, lede, photo, crumbs, slides=False):
     cr = ' <span>›</span> '.join(f'<a href="{h}">{t}</a>' if h else f'<span>{t}</span>' for t, h in crumbs)
     bg = f'<div class="phead-slides" aria-hidden="true">{hero_imgs()}</div>' if slides else img(photo, title, 'phead-bg', sizes=SZ_FULL)
     return f'''<section class="phead{'' if photo or slides else ' phead-empty'}">{bg}<div class="phead-sh"></div>
-<div class="wrap phead-in"><p class="crumbs">{cr}</p><h1>{title}</h1><p class="phead-lede">{lede}</p>{PHEAD_CTA if cta else ''}</div></section>'''
+<div class="wrap phead-in"><p class="crumbs">{cr}</p><h1>{title}</h1><p class="phead-lede">{lede}</p></div></section>'''
 
 def other_services(cur):
     items = ''.join(f'<a href="#/{s["id"]}">{s["name"]}</a>' for s in SERVICES if s['id'] != cur)
@@ -266,7 +264,7 @@ def service(s):
     why = ''.join(f'''<details class="why-i"{' open' if i == 0 else ''}><summary><span>{t}</span><b>{i+1:02d}</b></summary><p>{d}</p></details>''' for i, (t, d) in enumerate(WHY))
     paras = ''.join(f'<p>{p}</p>' for p in s['paras'])
     return f'''<main class="view" id="view-{s["id"]}" data-title="{s["title"]} · Grupo Green" hidden>
-{page_head(s['title'], s['lede'], s['photo'], [('Inicio', '#/'), ('Servicios', '#/servicios'), (s['name'], None)], cta=True)}
+{page_head(s['title'], s['lede'], s['photo'], [('Inicio', '#/'), ('Servicios', '#/servicios'), (s['name'], None)])}
 {statement(f'En <b>Grupo Green</b> le ofrecemos {s["name"].lower()} <b>con personal propio, formado y cercano</b>, adaptado a lo que usted necesita.')}
 <section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{s['h2']}</h2>{paras}<a class="btn btn-primary" href="#formulario">Solicite información {ARROW}</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['title'])}</div></div></section>
@@ -290,7 +288,7 @@ def sector_page(s):
     paras = ''.join(f'<p>{p}</p>' for p in s['paras'])
     others = ''.join(f'<a href="#/{x["id"]}">{x["name"]}</a>' for x in SECTORS_FULL if x['id'] != s['id'])
     return f'''<main class="view" id="view-{s["id"]}" data-title="{s["name"]} · Grupo Green" hidden>
-{page_head(s['name'], s['lede'], s['photo'], [('Inicio', '#/'), ('Sectores', None), (s['name'], None)], cta=True)}
+{page_head(s['name'], s['lede'], s['photo'], [('Inicio', '#/'), ('Sectores', None), (s['name'], None)])}
 <section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{SPLIT_TITLE.get(s['id'], 'Servicios para ' + s['name'].lower())}</h2>{paras}<a class="btn btn-primary" href="#formulario">Solicite información {ARROW}</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['name'])}</div></div></section>
 <section class="sec-svcs reveal"><div class="wrap"><h2 class="h-mid">Soluciones integrales para {s['name'].lower()}</h2><div class="sec-svc-grid">{cards}</div></div></section>

@@ -340,8 +340,6 @@ body.on-home:not(.scrolled) .site-header{background:linear-gradient(180deg,rgba(
 .crumbs > span{opacity:.6}
 .phead h1{color:#fff;font-size:var(--fs-h1);font-weight:600;line-height:1.05;max-width:820px}
 .phead-lede{margin-top:20px;max-width:600px;font-size:var(--fs-lead);color:rgba(255,255,255,.88)}
-.phead-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.phead-cta .i{width:18px;height:18px}
 
 /* texto + foto */
 .split{padding:clamp(24px,3vw,40px) 0 var(--sec)}
@@ -644,9 +642,7 @@ body.on-home:not(.scrolled) .site-header{background:linear-gradient(180deg,rgba(
   .hero h1{font-size:clamp(40px,11.5vw,56px);line-height:1}
   .hero-veil{background:linear-gradient(0deg,rgba(10,20,15,.9) 0%,rgba(10,20,15,.6) 50%,rgba(10,20,15,.35) 100%)}
   .sec-head{flex-direction:column;align-items:flex-start}
-  .phead-cta{margin-top:22px}
-  .phead-cta .btn-light{display:none}
-  .sect-band .wrap{width:calc(100% - 40px)}
+      .sect-band .wrap{width:calc(100% - 40px)}
   .sect-band-in{grid-template-columns:1fr;gap:10px}
   .sect-band-h{font-size:16px}
   .sect-band-track{animation-duration:34s}
