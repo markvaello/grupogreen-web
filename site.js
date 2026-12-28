@@ -48,9 +48,12 @@
   document.addEventListener('click', function(e){ if (!e.target.closest('.dd')) closeDd(); });
 
   var menu = document.querySelector('.m-menu'), burger = document.querySelector('.burger');
-  function closeMenu(){ menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); burger.setAttribute('aria-expanded', 'false'); }
-  burger.addEventListener('click', function(){ menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); burger.setAttribute('aria-expanded', 'true'); });
+  function closeMenu(){ menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); burger.setAttribute('aria-expanded', 'false'); document.body.classList.remove('m-lock'); }
+  burger.addEventListener('click', function(){ menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); burger.setAttribute('aria-expanded', 'true'); document.body.classList.add('m-lock'); var x = menu.querySelector('.m-close'); setTimeout(function(){ x.focus(); }, 50); });
   menu.querySelector('.m-close').addEventListener('click', closeMenu);
+  /* al pulsar un enlace del menú se cierra, aunque sea la página en la que ya está */
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') { if (menu.classList.contains('open')) { closeMenu(); burger.focus(); } closeDd(); } });
 
   /* ---------- carruseles ---------- */
   var cars = [];
@@ -107,31 +110,46 @@
   }
 
   /* inicio: fotos de fondo en el orden fijado (HERO_ORDER), cada 4 s */
+  /* las fotos se descargan una a una, justo antes de salir */
+  function loadImg(im, cb){
+    if (!im.getAttribute('src') && im.dataset.src) im.src = im.dataset.src;
+    if (!cb) return;
+    if (im.complete && im.naturalWidth) cb(); else { im.addEventListener('load', cb, {once:true}); im.addEventListener('error', cb, {once:true}); }
+  }
   (function(){
     var box = document.querySelector('.hero-slides'); if (!box) return;
     var imgs = [].slice.call(box.children);
-    var i = 0, prev = null;
+    var i = 0, prev = null, busy = false;
     function next(){
-      var cur = imgs[i % imgs.length];
-      if (prev) { prev.classList.remove('on'); prev.classList.add('off'); }
-      cur.classList.remove('off'); void cur.offsetWidth; cur.classList.add('on');
-      var old = prev; setTimeout(function(){ if (old && old !== cur) old.classList.remove('off'); }, 1700);
-      prev = cur; i++;
+      if (busy) return;
+      var view = box.closest('main.view');
+      if (prev && (document.hidden || (view && view.hidden))) return;
+      var cur = imgs[i % imgs.length]; busy = true;
+      loadImg(cur, function(){
+        busy = false;
+        if (prev) { prev.classList.remove('on'); prev.classList.add('off'); }
+        cur.classList.remove('off'); void cur.offsetWidth; cur.classList.add('on');
+        var old = prev; setTimeout(function(){ if (old && old !== cur) old.classList.remove('off'); }, 1700);
+        prev = cur; i++;
+        loadImg(imgs[i % imgs.length]);
+      });
     }
     next(); setInterval(next, 4000);
   })();
 
   /* al recargar la página (por ejemplo, tras un cambio), volver a la misma página y al mismo punto */
   var firstLoad = true;
+  var isReload = false;
+  try { var nav = performance.getEntriesByType('navigation')[0]; isReload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1); } catch (e) {}
   try {
-    if (!location.hash || location.hash === '#' || location.hash === '#/') {
+    if (isReload && (!location.hash || location.hash === '#' || location.hash === '#/')) {
       var saved = sessionStorage.getItem('gg-ruta');
       if (saved) history.replaceState(null, '', '#/' + saved);
     }
   } catch (e) {}
   show();
   try {
-    var y0 = +sessionStorage.getItem('gg-y') || 0;
+    var y0 = isReload ? (+sessionStorage.getItem('gg-y') || 0) : 0;
     if (y0) { setTimeout(function(){ window.scrollTo(0, y0); }, 60); setTimeout(function(){ window.scrollTo(0, y0); }, 400); }
   } catch (e) {}
   firstLoad = false;
@@ -219,7 +237,7 @@
       if (!valid(form)) return;
       var lines = [];
       new FormData(form).forEach(function(v, k){ if (v) lines.push(k + ': ' + v); });
-      try { window.open('mailto:info@greengroupsl.com?subject=' + encodeURIComponent('Solicitud web (' + form.dataset.tipo + ')') + '&body=' + encodeURIComponent(lines.join('\n')), '_blank'); } catch (err) {}
+      try { window.location.href = ('mailto:info@greengroupsl.com?subject=' + encodeURIComponent('Solicitud web (' + form.dataset.tipo + ')') + '&body=' + encodeURIComponent(lines.join('\n'))); } catch (err) {}
       form.querySelector('.cf-body').hidden = true; form.querySelector('.cf-q').hidden = true; form.querySelector('.cf-ok').hidden = false;
     });
   });
@@ -227,16 +245,24 @@
 
 /* ---------- carrusel de Inicio en la cabecera de Contacto ---------- */
 document.querySelectorAll('main.view .phead-slides').forEach(function(box){
-  var imgs = box.querySelectorAll('img'), i = 0;
+  var imgs = box.querySelectorAll('img'), i = 0, started = false;
   if (!imgs.length) return;
-  imgs[0].classList.add('on');
-  setInterval(function(){
-    if (box.closest('main.view').hidden) return;
+  function src(im){ if (!im.getAttribute('src') && im.dataset.src) im.src = im.dataset.src; }
+  function tick(){
+    var view = box.closest('main.view');
+    if (view.hidden || document.hidden) return;
+    if (!started) { started = true; src(imgs[0]); imgs[0].classList.add('on'); src(imgs[1 % imgs.length]); return; }
+    var nxt = imgs[(i + 1) % imgs.length];
+    if (!nxt.complete) return;
     var cur = imgs[i]; i = (i + 1) % imgs.length;
     imgs.forEach(function(im){ im.classList.remove('off'); });
     cur.classList.remove('on'); cur.classList.add('off');
-    imgs[i].classList.add('on');
-  }, 5000);
+    nxt.classList.add('on');
+    src(imgs[(i + 1) % imgs.length]);
+  }
+  window.addEventListener('hashchange', function(){ setTimeout(tick, 30); });
+  setTimeout(tick, 30);
+  setInterval(tick, 5000);
 });
 
 /* ---------- panel de servicios específicos (tarjetas de Inicio) ---------- */
@@ -318,7 +344,7 @@ var sx=null;p.addEventListener('touchstart',function(e){sx=e.touches[0].clientX}
     if (first){ first.scrollIntoView({behavior:'smooth', block:'center'}); return; }
     var lines = [];
     new FormData(f).forEach(function(v, k){ if (k === 'cv') { if (v && v.name) lines.push('cv: ' + v.name + ' (adjuntar a este correo)'); } else if (v) lines.push(k + ': ' + v); });
-    try { window.open('mailto:info@greengroupsl.com?subject=' + encodeURIComponent('Candidatura web: ' + (f.puesto.value || '')) + '&body=' + encodeURIComponent(lines.join('\n')), '_blank'); } catch (err) {}
+    try { window.location.href = ('mailto:info@greengroupsl.com?subject=' + encodeURIComponent('Candidatura web: ' + (f.puesto.value || '')) + '&body=' + encodeURIComponent(lines.join('\n'))); } catch (err) {}
     f.querySelector('.cf-body').hidden = true; f.querySelector('.cf-ok').hidden = false;
   });
 })();

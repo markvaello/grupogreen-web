@@ -89,7 +89,7 @@ COMPANIES = [
   dict(name='City Serveis', short='Servicios de limpieza', logo='logo-city', circ='circ-city', offer=['Limpieza de oficinas','Limpieza de comunidades','Limpieza de cristales','Limpieza de eventos'], photo=('gg-limpieza', 'center 35%'),
        text='Limpieza industrial, oficinas, hospitales, comunidades y cristales.', link='limpieza'),
   dict(name='Trego Group', short='Servicios integrales', logo='logo-trego', circ='circ-trego', offer=['Personal de montaje','Jardinería','Mantenimiento de instalaciones'], photo=None,
-       text='Personal de montaje, jardinería y mantenimiento de instalaciones.', link='mantenimiento'),
+       text='Personal de montaje, jardinería y mantenimiento de instalaciones.', link='eventos'),
 ]
 
 SECTORS_FULL = [

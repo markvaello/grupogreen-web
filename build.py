@@ -151,12 +151,19 @@ def contact_form(subject=''):
 </form>
 </div></section>'''
 
-def hero_imgs():
-    return ''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"' + (f' style="object-position:{HEAD_POS[f"hero-{i:02d}"]}"' if f"hero-{i:02d}" in HEAD_POS else '') + '/>' for i in HERO_ORDER)
+def hero_imgs(first_src=False):
+    # solo la primera foto se descarga al abrir; las demás se cargan justo antes de mostrarse (site.js)
+    out = ''
+    for k, i in enumerate(HERO_ORDER):
+        n = f'hero-{i:02d}'
+        attr = 'src' if (first_src and k == 0) else 'data-src'
+        pos = f' style="object-position:{HEAD_POS[n]}"' if n in HEAD_POS else ''
+        out += f'<img {attr}="assets/{n}.webp" alt="" decoding="async"{pos}/>'
+    return out
 
 def page_head(title, lede, photo, crumbs, slides=False):
     cr = ' <span>›</span> '.join(f'<a href="{h}">{t}</a>' if h else f'<span>{t}</span>' for t, h in crumbs)
-    bg = f'<div class="phead-slides" aria-hidden="true">{hero_imgs()}</div>' if slides else img(photo, title, 'phead-bg', lazy=False)
+    bg = f'<div class="phead-slides" aria-hidden="true">{hero_imgs()}</div>' if slides else img(photo, title, 'phead-bg')
     return f'''<section class="phead{'' if photo or slides else ' phead-empty'}">{bg}<div class="phead-sh"></div>
 <div class="wrap phead-in"><p class="crumbs">{cr}</p><h1>{title}</h1><p class="phead-lede">{lede}</p></div></section>'''
 
@@ -214,8 +221,8 @@ def home():
 <div class="news-tx"><time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><p>{esc(p["excerpt"])}</p><a class="btn-line" href="#/{p["id"]}">Ver detalles</a></div></div>''' for p in BLOG[:4])
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n)}<span class="sector-sh"></span><b>{CARD_NAME.get(r, n)}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     logos = ''.join(f'<a class="logo-wall-i" href="#/{c["link"]}">{cname(c)}</a>' for c in COMPANIES)
-    return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento">
-<section class="hero"><div class="hero-slides" aria-hidden="true">{''.join(f'<img src="assets/hero-{i:02d}.webp" alt="" decoding="async" data-k="K{i}"' + (f' style="object-position:{HEAD_POS[f"hero-{i:02d}"]}"' if f"hero-{i:02d}" in HEAD_POS else '') + '/>' for i in HERO_ORDER)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
+    return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, limpieza, servicios integrales y auxiliares en Cataluña">
+<section class="hero"><div class="hero-slides" aria-hidden="true">{hero_imgs(True)}</div><div class="hero-veil"></div><div class="hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
 {ticker()}
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y su forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
 <section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><h2>Presentes en el sector de actividad de cada cliente</h2>
@@ -377,8 +384,9 @@ def build():
     views = home() + servicios() + ''.join(service(s) for s in SERVICES) + ''.join(sector_page(s) for s in SECTORS_FULL) + grupo() + actualidad() + ''.join(post(p) for p in BLOG) + contacto() + legal()
     page = f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Grupo Green · Seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento</title>
-<meta name="description" content="Grupo Green: seguridad, servicios auxiliares, eventos, limpieza, jardinería y mantenimiento en Cataluña y el resto de España."/>
+<title>Grupo Green · Seguridad, limpieza, servicios integrales y auxiliares en Cataluña</title>
+<meta name="description" content="Grupo Green reúne cuatro empresas: seguridad privada, limpieza, servicios integrales, servicios auxiliares, ingeniería y mantenimiento, y jardinería en toda Cataluña."/>
+<meta name="theme-color" content="#17382A"/><meta property="og:title" content="Grupo Green"/><meta property="og:description" content="Seguridad privada, limpieza, servicios integrales, servicios auxiliares, mantenimiento y jardinería en toda Cataluña."/>
 <style>
 {css}
 </style></head><body>

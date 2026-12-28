@@ -125,8 +125,10 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .car-prev svg{transform:rotate(180deg)}
 .car-prev svg,.car-next svg{width:16px;height:16px}
 .car-prev:hover,.car-next:hover{background:var(--ink);color:#fff}
-.car-dots{display:flex;gap:6px}
-.car-dots button{width:34px;height:3px;border:0;background:var(--line);padding:0}
+.car-dots{display:flex;gap:6px;flex:0 1 auto;min-width:0}
+.car-dots button{flex:0 1 34px;width:34px;min-width:8px;height:3px;border:0;background:var(--line);padding:0;position:relative}
+.car-dots button::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.car-prev,.car-next{flex:none}
 .car-dots button.on{background:var(--gold)}
 .car-nav.center{flex-direction:row}
 .car-nav.center .car-dots{order:0}
@@ -389,6 +391,8 @@ body.scrolled .site-header,body:not(.on-home) .site-header{background:#fff;box-s
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero h1 span{animation:none;opacity:1;transform:none}}
 main.view{display:block}
+main.view [id]{scroll-margin-top:calc(var(--head) + 16px)}
+body.m-lock{overflow:hidden}
 main.view[hidden]{display:none}
 
 /* ---------- móvil ---------- */
