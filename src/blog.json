@@ -2,6 +2,74 @@
  "_nota": "Blog de GreenGroup (part gg) y de Green Seguridad (part gs). Una entrada nueva cada lunes. Para añadir una: copia un bloque, cambia id (gb/sb + fecha AAAAMMDD), slug, fecha, título, resumen, foto y texto.",
  "posts": [
   {
+   "id": "gb20261228",
+   "part": "gg",
+   "date": "2026-12-28",
+   "slug": "sant-antoni-tres-tombs-carnaval-accesos",
+   "title": "Sant Antoni, Tres Tombs y Carnaval: cómo preparar el acceso a sus fiestas de invierno",
+   "excerpt": "Entre mediados de enero y principios de febrero llegan la Festa Major de Sant Antoni, los Tres Tombs y el Carnaval. Le damos consejos prácticos para organizar la entrada y el aforo de sus actos.",
+   "img": "gg-cycling",
+   "pos": "center 45%",
+   "body": [
+    "Pasadas las rebajas, el calendario festivo no se detiene. En Barcelona, la Festa Major de Sant Antoni está anunciada del 15 al 24 de enero de 2027, y la cabalgata de los Tres Tombs, que se celebra el sábado siguiente al día del santo, está prevista para el sábado 23 de enero, aunque la hora aún no se ha publicado. Muchos otros municipios catalanes celebran también sus Tres Tombs durante estas semanas.",
+    "Poco después llega el Carnaval. El de Sitges, uno de los más antiguos de Europa y declarado de interés turístico nacional, irá del jueves 4 al miércoles 10 de febrero de 2027, con la Rúa de la Disbauxa el domingo 7 y la Rúa de l'Extermini el martes 9. Cada año reúne a cientos de miles de personas, y en casi todos los pueblos y barrios hay rúas, bailes de disfraces y fiestas en locales y pabellones.",
+    "Si su entidad, su local o su ayuntamiento organiza un acto en estas fechas, le recomendamos: calcular el aforo real de cada espacio y quién lo controla, separar entrada y salida y señalizarlas bien, prever la llegada de mucha gente a la vez justo antes del desfile o del baile, tener un punto de información para quien busca el recorrido o el guardarropa y dejar espacio para personas con movilidad reducida. En bailes y fiestas en locales de ocio, recuerde que en la puerta debe haber controladores de acceso con su habilitación en vigor. Y no lo deje para el final: en fechas fuertes cuesta encontrar personal.",
+    "En GreenGroup le ayudamos con auxiliares de servicios para la información, la atención al público y la organización de colas, y con controladores de acceso habilitados para el control de entradas y aforo. Cuéntenos su fiesta de invierno o su baile de Carnaval y le preparamos el equipo con tiempo."
+   ],
+   "sources": [
+    [
+     "Pixidia: Festa de Sant Antoni 2027 en Barcelona",
+     "https://pixidia.com/es/sant-antoni-2027-fiesta-barcelona/"
+    ],
+    [
+     "Pixidia: Carnaval de Sitges 2027",
+     "https://pixidia.com/es/carnaval-de-sitges-2027/"
+    ],
+    [
+     "Sitges Turismo: Carnaval de Sitges",
+     "https://www.sitgesanytime.com/en/explore/festivals-of-interest/pln355/sitges-carnival"
+    ],
+    [
+     "Ajuntament de Barcelona: Tres Tombs de Barcelona",
+     "https://barcelona.cat/culturapopular/en/festivals-and-traditions/tres-tombs-de-barcelona"
+    ]
+   ]
+  },
+  {
+   "id": "sb20261228",
+   "part": "gs",
+   "date": "2026-12-28",
+   "slug": "subida-vigilantes-2027-presupuesto",
+   "title": "Enero de 2027: los vigilantes suben un 3,5 %. Cómo preparar su presupuesto de seguridad",
+   "excerpt": "El convenio estatal de seguridad privada aplica en 2027 su segunda subida salarial. Le explicamos qué cambia y cómo planificar el servicio de vigilancia de su empresa para todo el año.",
+   "img": "gs-igualada",
+   "pos": "center 45%",
+   "body": [
+    "El convenio colectivo estatal de empresas de seguridad privada para 2026-2030, publicado en el BOE el 18 de abril de 2026, fija subidas salariales para cada año: un 3 % en 2026, un 3,5 % en 2027, un 4 % en 2028 y 2029 y un 4,5 % en 2030. Con el cambio de año llega, por tanto, la segunda de estas subidas.",
+    "Según las tablas de 2027, el salario base de un vigilante de seguridad queda en 1.201,92 euros al mes y su retribución bruta anual en unos 21.508 euros, frente a unos 20.781 euros en 2026. La jornada de referencia sigue siendo de 1.782 horas al año. Además, desde el 1 de enero de 2027 el salario mínimo interprofesional sube a 1.286 euros al mes en 14 pagas, y el convenio prevé que la comisión paritaria revise las tablas de las categorías que queden por debajo.",
+    "Para usted, como cliente, esto tiene efectos prácticos. Le recomendamos: revisar ahora qué servicios de vigilancia va a necesitar en 2027 (horarios, días festivos, noches y fines de semana, que llevan pluses), reservar con tiempo los refuerzos para fechas fuertes como Semana Santa, verano o la campaña de Navidad, comprobar que su contrato refleja la subida del convenio para evitar sorpresas en la factura y pedir siempre que el servicio lo presten vigilantes con habilitación en vigor y condiciones de convenio.",
+    "En Green Seguridad le ayudamos a planificar el servicio de vigilancia de su comercio, empresa o instalación para todo el año, con un presupuesto claro y ajustado al convenio vigente. Contacte con nosotros y revisamos juntos sus necesidades para 2027."
+   ],
+   "sources": [
+    [
+     "BOE: Convenio colectivo estatal de empresas de seguridad 2026-2030",
+     "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-8569"
+    ],
+    [
+     "Empleo Público: convenio de seguridad privada 2027, subida del 3,5 %",
+     "https://www.empleopublico.net/convenio-de-seguridad-privada-2027-tabla-salarial-subida-del-3-5-jornada-y-pluses/"
+    ],
+    [
+     "Convenios Laborales: tablas salariales de seguridad privada 2027",
+     "https://convenioslaborales.com/tablas/seguridad-privada-estatal/2027/"
+    ],
+    [
+     "Calcunom: SMI 2027 y convenio de seguridad privada",
+     "https://calcunom.es/noticias-seguridad-privada/smi-2027-convenio-seguridad-privada"
+    ]
+   ]
+  },
+  {
    "id": "gb20261221",
    "part": "gg",
    "date": "2026-12-21",
