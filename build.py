@@ -182,7 +182,7 @@ def page_head(title, lede, photo, crumbs, slides=False, cta=False):
 
 def other_services(cur):
     items = ''.join(f'<a href="#/{s["id"]}">{s["name"]}</a>' for s in SERVICES if s['id'] != cur)
-    return f'<section class="others reveal"><div class="wrap"><p class="eyebrow">Otros servicios del grupo</p><div class="others-row">{items}</div></div></section>'
+    return f'<section class="others reveal"><div class="wrap"><h2 class="others-h">Otros servicios del grupo</h2><div class="others-row">{items}</div></div></section>'
 
 # ---------------------------------------------------------------- inicio
 SHORT = {'sector-museos': 'Museos'}
@@ -228,12 +228,10 @@ def home():
     svc = ''.join(card(ph, t, tx, f'#/{r}') for t, tx, r, ph in SVC_CARDS)
     sectors = ''.join(f'''<a class="sector" href="#/{r}">{img(ph, n, sizes='(max-width:820px) 65vw, 22vw')}<span class="sector-sh"></span><b>{CARD_NAME.get(r, n)}</b>{ARROW}</a>''' for n, ph, r in SECTORS)
     return f'''<main class="view" id="view-home" data-title="Grupo Green · Seguridad, limpieza, servicios integrales y auxiliares en Cataluña">
-<section class="hero"><div class="hero-slides" aria-hidden="true">{hero_imgs(True)}</div><div class="hero-veil"></div><div class="wrap hero-tx"><p class="hero-kicker">Grupo Green · Toda Cataluña</p><h1><span>Cuidamos</span><span>lo que importa</span></h1>
-<p class="hero-lede">Seguridad privada, limpieza, servicios integrales, servicios auxiliares, mantenimiento y jardinería para empresas e instituciones, con un único interlocutor.</p>
-<div class="hero-cta"><a class="btn btn-primary btn-lg" href="#/contacto">Solicite presupuesto {ARROW}</a><a class="btn btn-light btn-lg" href="#/servicios">Ver servicios</a></div></div></section>
+<section class="hero"><div class="hero-slides" aria-hidden="true">{hero_imgs(True)}</div><div class="hero-veil"></div><div class="wrap hero-tx"><h1><span>Cuidamos</span><span>lo que importa</span></h1></div></section>
 {ticker()}
 {statement('<b>Cuidar lo que importa</b> es estar cerca, conocer sus necesidades y su forma de trabajar.<br/><span>Compromiso, eficacia y excelencia</span>', 'intro')}
-<section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><p class="eyebrow">Sectores</p><h2>Presentes en el sector de actividad de cada cliente</h2>
+<section class="sectors reveal"><div class="wrap sectors-grid"><div class="sectors-tx"><h2>Presentes en el sector de actividad de cada cliente</h2>
 <p>En Grupo Green trabajamos con <b>comunidades, empresas, hoteles, recintos y organizadores de eventos</b>. Conocemos las necesidades de cada sector y adaptamos el servicio a cada uno.</p></div>
 <div class="car car-sectors" data-per="3"><div class="car-track">{sectors}</div>{car_nav()}</div></div></section>
 <section class="figures reveal"><div class="wrap"><h2>Grupo Green somos <u>todos</u></h2>
@@ -243,20 +241,20 @@ def home():
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="15">+15</p><p class="fig-u">años de experiencia</p><small>Estando siempre a su servicio</small></div>
 <div class="fig"><p class="fig-k">Más de:</p><p class="fig-n" data-count="200">+200</p><p class="fig-u">clientes</p><small>Que confían en nosotros cada día</small></div>
 </div></div></section>
-<section class="intro reveal"><div class="wrap"><p class="eyebrow">Servicios</p><h2 class="h-big">Servicios para <u>cada necesidad</u>.</h2>
+<section class="intro reveal"><div class="wrap"><h2 class="h-big">Servicios para <u>cada necesidad</u>.</h2>
 <div class="cols-txt"><p>Vivimos un momento en el que cada cliente necesita soluciones distintas. En <b>Grupo Green</b> combinamos servicios para que usted tenga <b>todo resuelto con una sola empresa</b>.</p>
 <p>Gracias a la experiencia de nuestros equipos y a nuestra forma de trabajar, cercana y seria, <b>crecemos con nuestros clientes</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{svc}</div>{car_nav(True)}</div></div></section>
-<section class="zonas reveal" id="zonas"><div class="wrap"><div class="zonas-box"><div class="zonas-grid"><div class="zonas-tx"><p class="eyebrow">Zonas de servicio</p><h2 class="h-big">Presentes en <br/><u>toda Cataluña</u></h2>
+<section class="zonas reveal" id="zonas"><div class="wrap"><div class="zonas-box"><div class="zonas-grid"><div class="zonas-tx"><h2 class="h-big">Presentes en <br/><u>toda Cataluña</u></h2>
 <p>Nuestra <b>sede principal está en Barcelona</b>. Desde aquí damos servicio en las cuatro provincias de Cataluña, con equipos que conocen cada zona.</p>
 <ul class="zonas-list"><li class="hq"><b>Barcelona</b><span>Sede principal</span></li><li><b>Girona</b><span>Servicio en toda la provincia</span></li><li><b>Lleida</b><span>Servicio en toda la provincia</span></li><li><b>Tarragona</b><span>Servicio en toda la provincia</span></li></ul></div>
 <div class="zonas-map">{MAPA}</div></div>
 <div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></div></section>
-<section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg', sizes=SZ_FULL)}<div class="join-sh"></div><div class="wrap join-in"><p class="eyebrow eyebrow-lt">Trabaje con nosotros</p><h2>En constante búsqueda de talento</h2>
+<section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg', sizes=SZ_FULL)}<div class="join-sh"></div><div class="wrap join-in"><h2>En constante búsqueda de talento</h2>
 <p>Buscamos personas responsables, motivadas y con ganas de crecer. Si quiere formar parte de un equipo profesional y en crecimiento, este es su sitio.</p>
 <div class="join-row"><div>{ico('shirt')}<b>Ofertas activas</b><span>todo el año</span></div><div>{ico('id')}<b>Formación</b><span>continua</span></div><div>{ico('build')}<b>Servicios</b><span>en toda Cataluña</span></div><div>{ico('head')}<b>Un equipo</b><span>que le acompaña</span></div></div>
 <a class="btn btn-light" href="#/empleo">Acceda a su nueva oportunidad laboral {ARROW}</a></div></section>
-<section class="press reveal"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Blog</p><h2 class="h-big">Últimas noticias de Grupo <span class="tx-green">Green</span></h2></div><a class="btn btn-outline" href="#/actualidad">Ver todas las noticias</a></div><div class="press-row press-4">{''.join(news_card(p) for p in BLOG[:4])}</div></div></section>
+<section class="press reveal"><div class="wrap"><div class="sec-head"><div><h2 class="h-big">Últimas noticias de Grupo <span class="tx-green">Green</span></h2></div><a class="btn btn-outline" href="#/actualidad">Ver todas las noticias</a></div><div class="press-row press-4">{''.join(news_card(p) for p in BLOG[:4])}</div></div></section>
 </main>'''
 
 # ---------------------------------------------------------------- páginas de servicio
@@ -299,7 +297,7 @@ def sector_page(s):
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
 <div class="why-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img((TEAM[0] if s['id'] == 'sector-logistica' else TEAM[[x for x in SECTORS_FULL if x['id'] != 'sector-logistica'].index(s) % len(TEAM)]), '')}<span class="why-bar"></span></div></div></section>
 {contact_form()}
-<section class="others reveal"><div class="wrap"><p class="eyebrow">Otros sectores</p><div class="others-row">{others}</div></div></section>
+<section class="others reveal"><div class="wrap"><h2 class="others-h">Otros sectores</h2><div class="others-row">{others}</div></div></section>
 </main>'''
 
 # ---------------------------------------------------------------- otras páginas
@@ -320,7 +318,7 @@ def servicios():
     slot = one * 2   # dos vueltas por fila para que la cinta no deje huecos en pantallas anchas
     return f'''<main class="view" id="view-servicios" data-title="Servicios · Grupo Green" hidden>
 {page_head('Nuestros servicios', 'Seguridad, limpieza, servicios integrales, auxiliares, mantenimiento y jardinería, con un solo interlocutor.', None, [('Inicio', '#/'), ('Servicios', None)], slides=True)}
-<section class="svo-intro reveal"><div class="wrap svo-grid"><div class="svo-tx"><p class="eyebrow">Grupo Green</p><h2 class="h-big">Todo lo que su empresa necesita, <u>en un solo grupo</u></h2>
+<section class="svo-intro reveal"><div class="wrap svo-grid"><div class="svo-tx"><h2 class="h-big">Todo lo que su empresa necesita, <u>en un solo grupo</u></h2>
 <p>En Grupo Green reunimos cuatro empresas especializadas para que usted tenga <b>todos sus servicios con un único contrato y un responsable</b> que conoce su edificio. Trabajamos en <b>toda Cataluña</b> y seguimos creciendo: estamos en plena expansión para llegar a nuevas zonas y nuevos clientes.</p></div>
 <div class="svo-stats"><div><b data-count="6">+6</b><span>servicios especializados</span></div><div><b data-count="200">+200</b><span>clientes confían en nosotros</span></div><div><b data-count="150">+150</b><span>profesionales en plantilla</span></div><div><b class="svo-cat">4</b><span>provincias: toda Cataluña, y en expansión</span></div></div></div></section>
 <section class="svo-list reveal"><div class="wrap"><h2 class="h-big">Servicios que ofrecemos <u>a las empresas</u></h2><div class="svx-grid">{tiles}</div></div></section>
