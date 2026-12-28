@@ -68,11 +68,11 @@ def header():
 <div class="hd-in">
 <a class="hd-logo" href="#/" aria-label="Grupo Green, inicio"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200"/></a>
 <nav class="hd-nav" aria-label="Principal">
-<div class="dd"><a class="dd-btn" href="#/servicios" data-route="servicios">SERVICIOS {CARET}</a><div class="dd-panel"><p class="dd-eyebrow">NUESTROS SERVICIOS</p><ul class="dd-cols">{svc}</ul></div></div>
-<div class="dd"><button class="dd-btn" type="button" aria-expanded="false">SECTORES {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">DÓNDE PRESTAMOS NUESTROS SERVICIOS</p><ul class="dd-cols">{sec}</ul></div></div>
-<a class="hd-link" href="#/grupo" data-route="grupo">NOSOTROS</a><a class="hd-link" href="#/actualidad" data-route="actualidad">BLOG</a>
+<div class="dd"><a class="dd-btn" href="#/servicios" data-route="servicios">Servicios {CARET}</a><div class="dd-panel"><p class="dd-eyebrow">Nuestros servicios</p><ul class="dd-cols">{svc}</ul></div></div>
+<div class="dd"><button class="dd-btn" type="button" aria-expanded="false">Sectores {CARET}</button><div class="dd-panel"><p class="dd-eyebrow">Dónde prestamos nuestros servicios</p><ul class="dd-cols">{sec}</ul></div></div>
+<a class="hd-link" href="#/grupo" data-route="grupo">Nosotros</a><a class="hd-link" href="#/actualidad" data-route="actualidad">Blog</a>
 </nav>
-<div class="hd-tools"><a class="hd-phone" href="tel:{PHONE_TEL}">{ico('phone')}<span>{PHONE}</span></a><a class="hd-quote" href="#/contacto" data-route="contacto">CONTACTO</a></div>
+<div class="hd-tools"><a class="hd-phone" href="tel:{PHONE_TEL}">{ico('phone')}<span>{PHONE}</span></a><a class="btn btn-primary btn-sm hd-quote" href="#/contacto" data-route="contacto">Contacto</a></div>
 <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false">{ico('menu')}</button>
 </div>
 </header>
@@ -100,7 +100,7 @@ def statement(t, sid=''):
 
 def news_card(p):
     return f'''<article class="ncard"><a class="ncard-img" href="#/{p["id"]}" tabindex="-1">{img((p["img"], p.get("pos", "center")), p["title"])}</a>
-<time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><a class="btn-line" href="#/{p["id"]}">Leer artículo</a></article>'''
+<time>{fecha(p["date"])}</time><h3><a href="#/{p["id"]}">{esc(p["title"])}</a></h3><a class="more" href="#/{p["id"]}">Leer artículo {ARROW}</a></article>'''
 
 FORM_SVC = [
     ('seguridad', 'Seguridad y vigilancia', ['Vigilancia de instalaciones', 'Videovigilancia', 'Sistemas de seguridad', 'Aerovigilancia', 'Centros de control', 'Seguridad para eventos', 'Recintos deportivos']),
@@ -145,7 +145,7 @@ def contact_form(subject=''):
 <div class="cf-end"><div class="cf-legal">
 <label class="cf-chk"><input type="checkbox" name="privacidad" required/><span class="cf-box">{chk}</span><span>He leído y entendido la información facilitada y consiento el tratamiento de mis datos de carácter personal, según la <a href="#/aviso-legal">política de privacidad</a>.<i>*</i></span></label>
 <label class="cf-chk"><input type="checkbox" name="comunicaciones"/><span class="cf-box">{chk}</span><span>Autorizo a Grupo Green a enviarme información relativa a las actividades, productos o servicios de las empresas del grupo.</span></label></div>
-<div class="cf-foot"><button class="cf-btn" type="submit"><span>Enviar solicitud</span>{ARROW}</button><p class="cf-req"><i>*</i> Campos obligatorios</p></div></div>
+<div class="cf-foot"><button class="btn btn-primary btn-lg cf-btn" type="submit"><span>Enviar solicitud</span>{ARROW}</button><p class="cf-req"><i>*</i> Campos obligatorios</p></div></div>
 </div>
 <div class="cf-ok" hidden><span class="cf-ok-ic">{chk}</span><h3>¡Gracias! Hemos recibido su solicitud</h3><p>Le responderemos en menos de 24 horas laborables.</p></div>
 </form>
@@ -239,16 +239,16 @@ def home():
 <div class="cols-txt"><p>Vivimos un momento en el que cada cliente necesita soluciones distintas. En <b>Grupo Green</b> combinamos servicios para que usted tenga <b>todo resuelto con una sola empresa</b>.</p>
 <p>Gracias a la experiencia de nuestros equipos y a nuestra forma de trabajar, cercana y seria, <b>crecemos con nuestros clientes</b>.</p></div>
 <div class="car car-cards" data-per="2"><div class="car-track">{svc}</div>{car_nav(True)}</div></div></section>
-<section class="zonas zonas-emp reveal" id="zonas"><div class="wrap"><div class="zonas-grid"><div class="zonas-tx"><p class="eyebrow">Zonas de servicio</p><h2 class="h-big">Presentes en <br/><u>toda Cataluña</u></h2>
+<section class="zonas reveal" id="zonas"><div class="wrap"><div class="zonas-box"><div class="zonas-grid"><div class="zonas-tx"><p class="eyebrow">Zonas de servicio</p><h2 class="h-big">Presentes en <br/><u>toda Cataluña</u></h2>
 <p>Nuestra <b>sede principal está en Barcelona</b>. Desde aquí damos servicio en las cuatro provincias de Cataluña, con equipos que conocen cada zona.</p>
 <ul class="zonas-list"><li class="hq"><b>Barcelona</b><span>Sede principal</span></li><li><b>Girona</b><span>Servicio en toda la provincia</span></li><li><b>Lleida</b><span>Servicio en toda la provincia</span></li><li><b>Tarragona</b><span>Servicio en toda la provincia</span></li></ul></div>
 <div class="zonas-map">{MAPA}</div></div>
-<div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></section>
+<div class="car car-banners" data-per="1"><div class="car-track">{bn}</div>{car_nav()}</div></div></div></section>
 <section class="join reveal">{img(('gg-igualada', 'center 40%'), '', 'join-bg')}<div class="join-sh"></div><div class="wrap join-in"><h2>En constante búsqueda de talento</h2>
 <p>Buscamos personas responsables, motivadas y con ganas de crecer. Si quiere formar parte de un equipo profesional y en crecimiento, este es su sitio.</p>
 <div class="join-row"><div>{ico('shirt')}<b>Ofertas activas</b><span>todo el año</span></div><div>{ico('id')}<b>Formación</b><span>continua</span></div><div>{ico('build')}<b>Servicios</b><span>en toda Cataluña</span></div><div>{ico('head')}<b>Un equipo</b><span>que le acompaña</span></div></div>
-<a class="btn-ghost" href="#/empleo">ACCEDA A SU NUEVA OPORTUNIDAD LABORAL</a></div></section>
-<section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias de Grupo <span style="color:var(--green)">Green</span></h2><div class="press-row press-4">{''.join(news_card(p) for p in BLOG[:4])}</div></div></section>
+<a class="btn btn-light" href="#/empleo">Acceda a su nueva oportunidad laboral {ARROW}</a></div></section>
+<section class="press reveal"><div class="wrap"><h2 class="h-big">Últimas noticias de Grupo <span class="tx-green">Green</span></h2><div class="press-row press-4">{''.join(news_card(p) for p in BLOG[:4])}</div></div></section>
 </main>'''
 
 # ---------------------------------------------------------------- páginas de servicio
@@ -262,7 +262,7 @@ def service(s):
     return f'''<main class="view" id="view-{s["id"]}" data-title="{s["title"]} · Grupo Green" hidden>
 {page_head(s['title'], s['lede'], s['photo'], [('Inicio', '#/'), ('Servicios', None), (s['name'], None)])}
 {statement(f'En <b>Grupo Green</b> le ofrecemos {s["name"].lower()} <b>con personal propio, formado y cercano</b>, adaptado a lo que usted necesita.')}
-<section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{s['h2']}</h2>{paras}<a class="btn" href="#formulario">SOLICITE INFORMACIÓN</a></div>
+<section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{s['h2']}</h2>{paras}<a class="btn btn-primary" href="#formulario">Solicite información {ARROW}</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['title'])}</div></div></section>
 <section class="subs reveal"><div class="wrap"><h2 class="h-mid">{SUBS_TITLE.get(s["id"], "Nuestros servicios de " + s["name"].lower())}</h2><div class="tiles">{tiles}</div></div></section>
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
@@ -285,7 +285,7 @@ def sector_page(s):
     others = ''.join(f'<a href="#/{x["id"]}">{x["name"]}</a>' for x in SECTORS_FULL if x['id'] != s['id'])
     return f'''<main class="view" id="view-{s["id"]}" data-title="{s["name"]} · Grupo Green" hidden>
 {page_head(s['name'], s['lede'], s['photo'], [('Inicio', '#/'), ('Sectores', None), (s['name'], None)])}
-<section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{SPLIT_TITLE.get(s['id'], 'Servicios para ' + s['name'].lower())}</h2>{paras}<a class="btn" href="#formulario">SOLICITE INFORMACIÓN</a></div>
+<section class="split reveal"><div class="wrap split-grid"><div class="split-tx"><h2>{SPLIT_TITLE.get(s['id'], 'Servicios para ' + s['name'].lower())}</h2>{paras}<a class="btn btn-primary" href="#formulario">Solicite información {ARROW}</a></div>
 <div class="split-img"><span class="bracket" aria-hidden="true"><span class="bk bk-t"><i class="h"></i><i class="v"></i></span><span class="bk bk-b"><i class="v"></i><i class="h"></i></span></span>{img(s['side'], s['name'])}</div></div></section>
 <section class="sec-svcs reveal"><div class="wrap"><h2 class="h-mid">Soluciones integrales para {s['name'].lower()}</h2><div class="sec-svc-grid">{cards}</div></div></section>
 <section class="why reveal"><div class="wrap why-grid"><div><h2 class="h-mid">¿Por qué confiar en Grupo Green?</h2><div class="why-list">{why}</div></div>
@@ -347,7 +347,7 @@ def post(p):
     src = ''.join(f'<li><a href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in p.get('sources', []))
     return f'''<main class="view" id="view-{p["id"]}" data-title="{esc(p["title"])} · Grupo Green" hidden>
 {page_head(esc(p['title']), fecha(p['date']), (p['img'], p.get('pos', 'center')), [('Inicio', '#/'), ('Blog', '#/actualidad'), ('Artículo', None)])}
-<article class="post wrap reveal"><p class="post-lede">{esc(p['excerpt'])}</p>{body}{f'<div class="post-src"><b>Fuentes</b><ul>{src}</ul></div>' if src else ''}<a class="btn-line" href="#/actualidad">Volver al blog</a></article>
+<article class="post wrap reveal"><p class="post-lede">{esc(p['excerpt'])}</p>{body}{f'<div class="post-src"><b>Fuentes</b><ul>{src}</ul></div>' if src else ''}<a class="btn btn-outline" href="#/actualidad">Volver al blog</a></article>
 </main>'''
 
 def contacto():
@@ -370,7 +370,7 @@ def footer():
     ft_tags = {'Green Group': BANNER_TAGS[1], 'Green Seguridad': BANNER_TAGS[0], 'City Serveis': BANNER_TAGS[2], 'Trego Group': BANNER_TAGS[3]}
     comps = ''.join(f'<div class="ft-comp"><a href="#/{c["link"]}">{cname(c)}</a><ul>{"".join(f"<li>{o}</li>" for o in ft_tags.get(c["name"], c["offer"]))}</ul></div>' for c in COMPANIES)
     return f'''<footer class="site-footer"><div class="wrap ft-grid">
-<div class="ft-brand"><a class="ft-gg ft-logo" href="#/grupo"><img src="assets/logo-grupo-green.webp" alt="Grupo Green" width="728" height="200" loading="lazy"/></a><p>Seguridad y vigilancia, servicios auxiliares, limpieza e higiene industrial y servicios integrales.</p></div>
+<div class="ft-brand"><a class="ft-logo" href="#/grupo"><img src="assets/logo-grupo-green-blanco.svg" alt="Grupo Green" width="182" height="50" loading="lazy"/></a><p>Seguridad y vigilancia, servicios auxiliares, limpieza e higiene industrial y servicios integrales.</p></div>
 <div><p class="ft-h">GRUPO GREEN</p><ul><li><a href="#/grupo">Nosotros</a></li><li><a href="#/actualidad">Blog</a></li><li><a href="#/empleo">Trabaje con nosotros</a></li><li><a href="#/contacto">Contacto</a></li></ul></div>
 <div><p class="ft-h">Servicios</p><ul>{svc}</ul></div>
 <div><p class="ft-h">Contacto</p><ul class="ft-contact"><li>{ico('phone')}<a href="tel:{PHONE_TEL}">{PHONE}</a></li><li>{ico('mail')}<a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{ico('pin')}<span>{ADDR}</span></li><li>{ico('clock')}<span>Horario de oficina:<br/>de 10.00h a 14.00h</span></li></ul></div>
